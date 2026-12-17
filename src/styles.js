@@ -95,12 +95,17 @@ export const STYLE = `
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
   .crit .pill .dot, .au-pulse { animation: au-blink 2s ease-in-out infinite; }
   .au-ping { transform-box: fill-box; transform-origin: center; animation: au-ping 2s ease-out infinite; }
-  .au-level { animation: au-glow 2s ease-in-out infinite; }
-  .au-glint { animation: au-glint 2s ease-in-out infinite; }
+  .au-ping.d2 { animation-delay: 1s; }
+  .au-nudge { transform-box: fill-box; transform-origin: bottom center; animation: au-nudge 2s ease-in-out infinite; }
+  .au-wave { animation: au-wave 2s ease-in-out infinite; }
+  .au-airflow { animation: au-flow 2s linear infinite; }
+  .au-spark { transform-box: fill-box; transform-origin: center; animation: au-spark 2s ease-in-out infinite; }
   @keyframes au-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  @keyframes au-ping { 0% { opacity: .75; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(2.15); } }
-  @keyframes au-glow { 0%, 100% { opacity: .45; } 50% { opacity: .92; } }
-  @keyframes au-glint { 0%, 100% { opacity: .22; } 50% { opacity: .62; } }
+  @keyframes au-ping { 0% { opacity: .85; transform: scale(.8); } 80%, 100% { opacity: 0; transform: scale(2.8); } }
+  @keyframes au-nudge { 0%, 60%, 100% { transform: rotate(0deg); } 70% { transform: rotate(-2.5deg); } 80% { transform: rotate(2.5deg); } 90% { transform: rotate(-1.2deg); } }
+  @keyframes au-wave { 0%, 100% { transform: translate(-3px, 0px); } 50% { transform: translate(3px, -1.2px); } }
+  @keyframes au-flow { 0% { opacity: 0; transform: translateX(-5px); } 30%, 70% { opacity: .85; } 100% { opacity: 0; transform: translateX(6px); } }
+  @keyframes au-spark { 0%, 100% { opacity: .2; transform: scale(.45) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
   .trow { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .trow > .name { flex: 0 1 auto; min-width: 0; }
   .trow > .pill { margin-top: -2px; }

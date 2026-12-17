@@ -79,8 +79,8 @@ const renderJug = (x, y, w, h, pct, col, op, clipId) => {
     <rect x="${x + w - 7.5}" y="${y + 6}" width="3.8" height="${h - 9}" rx="1.6" fill="#0f172a" opacity="0.16"/>
     <g clip-path="url(#${clipId})">
       <rect x="${x + w - 7.3}" y="${fillY}" width="3.4" height="${fillH + 2}" fill="${col}" opacity="${op}"/>
-      <rect x="${x + w - 7.3}" y="${fillY}" width="3.4" height="1.2" fill="#ffffff" opacity="0.6"/>
-      <rect x="${x + 1.5}" y="${fillY + 2}" width="${w - 10}" height="${fillH}" fill="${col}" opacity="0.16"/>
+      <rect x="${x + w - 7.3}" y="${fillY}" width="3.4" height="1.3" fill="#ffffff" opacity="0.65" class="au-wave"/>
+      <path d="M${x} ${fillY + 2} q4 -1.6 8 0 t8 0 t8 0 V${y + h + 2} H${x} Z" fill="${col}" opacity="0.22" class="au-wave"/>
     </g>
     <!-- 3D side bevel & front badge -->
     <rect x="${x + w - 2.8}" y="${y + 6}" width="2" height="${h - 8}" rx="0.8" fill="#000000" opacity="0.1"/>
@@ -110,8 +110,11 @@ const renderFilterBox = (x, y, w, h, pct, col, op, clipId) => {
       <rect x="${x + 2.2}" y="${y + h - 2.2 - ((h - 6.2) * pct) / 100}" width="${w - 7.4}" height="${((h - 6.2) * pct) / 100 + 1}" fill="${col}" opacity="${Number(op) * 0.35}"/>
       <path d="${pleats}" fill="none" stroke="var(--au-stroke)" stroke-width="0.85" opacity="0.62" stroke-linejoin="round"/>
     </g>
-    <!-- Subtle clean-media sheen strip -->
-    <rect x="${x + 3}" y="${y + 4.8}" width="3" height="${h - 7.8}" fill="#ffffff" opacity="0.4"/>
+    <!-- Glass sheen sweep & HVAC airflow ribbon across filter face -->
+    <g class="au-airflow" fill="none" stroke="#0284c7" stroke-width="1" stroke-linecap="round">
+      <path d="M${x + 4} ${y + 9} h8 M${x + 10} ${y + 7.5} l2 1.5 -2 1.5"/>
+      <path d="M${x + 6} ${y + 14} h9 M${x + 13} ${y + 12.5} l2 1.5 -2 1.5"/>
+    </g>
   `;
 };
 
@@ -207,7 +210,8 @@ const drawItem = (slot, item, anim) => {
   const isAlert = item?.status === "crit" || item?.status === "warn";
   const alertPing =
     isAlert && anim
-      ? `<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.4" fill="none" stroke="${col}" stroke-width="1.2" class="au-ping"/>`
+      ? `<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.4" fill="none" stroke="${col}" stroke-width="1.35" class="au-ping"/>
+         <circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.4" fill="none" stroke="${col}" stroke-width="1.1" class="au-ping d2"/>`
       : "";
   const critDot =
     item?.status === "crit"
@@ -215,9 +219,12 @@ const drawItem = (slot, item, anim) => {
       : item?.status === "warn"
         ? `${alertPing}<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="2.6" fill="var(--au-warn)" stroke="var(--au-jar)" stroke-width="0.9"/>`
         : "";
-  const levelGlow = anim && item ? `<circle cx="${x + 4.5}" cy="${y + 4.5}" r="1.2" fill="${col}" class="au-level"/>` : "";
-  const glint = anim && (kind === "jar" || kind === "bin") ? `<rect x="${x + 3}" y="${y + 5}" width="1.6" height="${h - 9}" rx="0.8" fill="#ffffff" class="au-glint"/>` : "";
-  return `${shadow}${RENDERERS[kind](x, y, w, h, pct, col, op, clipId)}${glint}${critDot || levelGlow}`;
+  const spark =
+    anim && (kind === "jar" || kind === "bin")
+      ? `<path d="M${x + 6} ${y + 3.5} l.6 1.5 1.5.6 -1.5.6 -.6 1.5 -.6-1.5 -1.5-.6 1.5-.6 Z" fill="#ffffff" class="au-spark"/>`
+      : "";
+  const body = `${RENDERERS[kind](x, y, w, h, pct, col, op, clipId)}${spark}${critDot}`;
+  return anim && item?.status === "crit" ? `${shadow}<g class="au-nudge">${body}</g>` : `${shadow}${body}`;
 };
 
 export const shelfArtSvg = (model, { width = 128, height = 74, animate = true } = {}) => {
