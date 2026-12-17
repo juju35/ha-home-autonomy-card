@@ -151,7 +151,7 @@ resources:
 
 | State | Light | Dark |
 |---|---|---|
-| Critical stock — pulsing shelf beacon and status dot | <img src="https://raw.githubusercontent.com/juju35/ha-home-autonomy-card/main/screenshots/alert.gif" alt="alert animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-autonomy-card/main/screenshots/alert-dark.gif" alt="alert animation, dark" width="400"> |
+| Critical stock — expanding radar rings, shelf nudge, jerrycan wave, HRV airflow and jar sparkles | <img src="https://raw.githubusercontent.com/juju35/ha-home-autonomy-card/main/screenshots/alert.gif" alt="alert animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-home-autonomy-card/main/screenshots/alert-dark.gif" alt="alert animation, dark" width="400"> |
 
 ### Home Autonomy
 
