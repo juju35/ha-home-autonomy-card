@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// SVG illustrations: varied household pantry/utility shelf + ring gauge
+// SVG illustrations: detailed pantry/utility cabinet with varied containers + ring gauge
 // ---------------------------------------------------------------------------
 import { clamp } from "./helpers.js";
 
@@ -8,73 +8,93 @@ const barColor = (status) =>
 
 const drawContainer = (slot, item, pulse) => {
   const { x, y, w, h, kind } = slot;
-  const pct = item?.pct !== null && item?.pct !== undefined ? clamp(item.pct, 8, 100) : item ? 52 : 22;
+  const pct = item?.pct !== null && item?.pct !== undefined ? clamp(item.pct, 8, 100) : item ? 56 : 22;
   const col = item ? barColor(item.status) : "var(--au-track)";
-  const op = item ? "0.84" : "0.3";
+  const op = item ? "0.86" : "0.28";
   const clipId = `au-c-${kind}-${x}`;
   const innerH = h - 5;
   const fillH = Math.round((innerH * pct) / 100);
   const fillY = y + h - 2 - fillH;
 
-  let topCap = `<rect x="${x + 4}" y="${y - 3}" width="${w - 8}" height="3.5" rx="1.2" fill="var(--au-lid)"/>`;
-  let bodyShape = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3.5" fill="var(--au-jar)" stroke="var(--au-stroke)" stroke-width="1.2"/>`;
-  let detail = "";
+  let body = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--au-jar)" stroke="var(--au-stroke)" stroke-width="1.2"/>`;
+  let cap = `<rect x="${x + 4}" y="${y - 3.5}" width="${w - 8}" height="4" rx="1.5" fill="var(--au-lid)" stroke="var(--au-stroke)" stroke-width="0.7"/>`;
+  let overlay = `<rect x="${x + 3}" y="${y + 3}" width="3" height="${h - 6}" rx="1.5" fill="#ffffff" opacity="0.28"/>`;
 
-  if (kind === "jug") {
-    topCap = `<rect x="${x + w - 10}" y="${y - 3}" width="6" height="3.5" rx="1" fill="var(--au-lid)"/>
-              <path d="M${x + 3} ${y + 4}h4v6h-4z" fill="none" stroke="var(--au-stroke)" stroke-width="1"/>`;
+  if (kind === "jar") {
+    // Coffee bean glass jar with brass clasp & bean speckles
+    cap = `<rect x="${x + 3}" y="${y - 3}" width="${w - 6}" height="3.5" rx="1.4" fill="#92400e" stroke="var(--au-stroke)" stroke-width="0.8"/>
+           <line x1="${x + 6}" y1="${y - 1.2}" x2="${x + w - 6}" y2="${y - 1.2}" stroke="#fbbf24" stroke-width="0.9" opacity="0.75"/>`;
+    overlay += `<ellipse cx="${x + w * 0.4}" cy="${Math.min(y + h - 4, fillY + 5)}" rx="2" ry="1.2" fill="#451a03" opacity="0.35"/>
+                <ellipse cx="${x + w * 0.68}" cy="${Math.min(y + h - 4, fillY + 7)}" rx="1.8" ry="1.1" fill="#451a03" opacity="0.35"/>`;
+  } else if (kind === "jug") {
+    // Handle jug with side cutout and neck spout
+    body = `<path d="M${x + 2} ${y + 3} Q${x + 2} ${y} ${x + 6} ${y} H${x + w - 5} Q${x + w} ${y} ${x + w} ${y + 4} V${y + h - 2} Q${x + w} ${y + h} ${x + w - 2} ${y + h} H${x + 2} Q${x} ${y + h} ${x} ${y + h - 2} V${y + 5} Z" fill="var(--au-jar)" stroke="var(--au-stroke)" stroke-width="1.2"/>`;
+    cap = `<rect x="${x + w - 10}" y="${y - 3.5}" width="6.5" height="4" rx="1.2" fill="var(--au-lid)"/>`;
+    overlay += `<rect x="${x + 3}" y="${y + 4}" width="4.5" height="8" rx="2" fill="var(--au-frame)" stroke="var(--au-stroke)" stroke-width="0.9"/>`;
   } else if (kind === "box") {
-    topCap = `<line x1="${x + 2}" y1="${y + 3}" x2="${x + w - 2}" y2="${y + 3}" stroke="var(--au-stroke)" stroke-width="0.9" opacity="0.5"/>`;
-    detail = `<line x1="${x + 6}" y1="${y + 6}" x2="${x + 6}" y2="${y + h - 3}" stroke="var(--au-stroke)" stroke-width="0.7" opacity="0.35"/>
-              <line x1="${x + w - 6}" y1="${y + 6}" x2="${x + w - 6}" y2="${y + h - 3}" stroke="var(--au-stroke)" stroke-width="0.7" opacity="0.35"/>`;
+    // Pleated HVAC/HRV filter box
+    cap = `<line x1="${x + 2}" y1="${y + 3.5}" x2="${x + w - 2}" y2="${y + 3.5}" stroke="var(--au-stroke)" stroke-width="0.9" opacity="0.55"/>`;
+    overlay = `<path d="M${x + 4} ${y + 6} l3 11 l3 -11 l3 11 l3 -11 l3 11" fill="none" stroke="var(--au-stroke)" stroke-width="0.85" opacity="0.45"/>`;
   } else if (kind === "bag") {
-    bodyShape = `<path d="M${x + 2} ${y}h${w - 4}l2 ${h}h-${w}z" fill="var(--au-jar)" stroke="var(--au-stroke)" stroke-width="1.2" stroke-linejoin="round"/>`;
-    topCap = `<line x1="${x + 3}" y1="${y + 2.5}" x2="${x + w - 3}" y2="${y + 2.5}" stroke="var(--au-lid)" stroke-width="1.6" stroke-dasharray="2 1.5"/>`;
+    // Kraft salt/pellet sack with stitched top
+    body = `<path d="M${x + 2} ${y + 1} H${x + w - 2} L${x + w} ${y + h} H${x} Z" fill="var(--au-jar)" stroke="var(--au-stroke)" stroke-width="1.2" stroke-linejoin="round"/>`;
+    cap = `<path d="M${x + 1.5} ${y - 2} L${x + 4} ${y + 1} H${x + w - 4} L${x + w - 1.5} ${y - 2} Z" fill="var(--au-lid)" opacity="0.75"/>
+           <line x1="${x + 3}" y1="${y + 2.5}" x2="${x + w - 3}" y2="${y + 2.5}" stroke="var(--au-stroke)" stroke-width="0.9" stroke-dasharray="2 1.5"/>`;
   } else if (kind === "cartridge") {
-    topCap = `<rect x="${x + w / 2 - 2.5}" y="${y - 4}" width="5" height="4.5" rx="1" fill="var(--au-lid)"/>`;
+    // Ink/filter cartridge with stepped nozzle
+    cap = `<rect x="${x + w / 2 - 4}" y="${y - 2.5}" width="8" height="2.8" rx="1" fill="var(--au-lid)"/>
+           <rect x="${x + w / 2 - 2}" y="${y - 5}" width="4" height="2.8" rx="0.8" fill="var(--au-stroke)"/>`;
   }
 
   const critDot =
     item?.status === "crit"
-      ? `<circle cx="${x + w - 3.5}" cy="${y + 3.5}" r="2.6" fill="var(--au-crit)" stroke="var(--au-jar)" stroke-width="0.8" class="${pulse ? "au-pulse" : ""}"/>`
+      ? `<circle cx="${x + w - 3}" cy="${y + 3}" r="3" fill="var(--au-crit)" stroke="var(--au-jar)" stroke-width="1" class="${pulse ? "au-pulse" : ""}"/>`
       : "";
 
   return `
-    <defs><clipPath id="${clipId}"><rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="2"/></clipPath></defs>
-    ${bodyShape}
+    <defs><clipPath id="${clipId}"><rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" rx="2.5"/></clipPath></defs>
+    ${body}
     <g clip-path="url(#${clipId})">
-      <rect x="${x + 2}" y="${fillY}" width="${w - 4}" height="${fillH + 2}" fill="${col}" opacity="${op}"/>
-      <rect x="${x + 2}" y="${fillY}" width="${w - 4}" height="1.8" fill="#ffffff" opacity="0.35"/>
+      <rect x="${x + 1.5}" y="${fillY}" width="${w - 3}" height="${fillH + 2}" fill="${col}" opacity="${op}"/>
+      <rect x="${x + 1.5}" y="${fillY}" width="${w - 3}" height="2" fill="#ffffff" opacity="0.4"/>
     </g>
-    ${detail}
-    <rect x="${x + 4}" y="${y + Math.round(h * 0.42)}" width="${Math.max(6, w - 8)}" height="2.2" rx="1" fill="var(--au-stroke)" opacity="0.22"/>
-    ${topCap}
+    ${overlay}
+    <rect x="${x + 4.5}" y="${y + Math.round(h * 0.44)}" width="${Math.max(7, w - 9)}" height="3" rx="1.2" fill="var(--au-jar)" opacity="0.85" stroke="var(--au-stroke)" stroke-width="0.5"/>
+    ${cap}
     ${critDot}
   `;
 };
 
-export const shelfArtSvg = (model, { width = 114, height = 68, animate = true } = {}) => {
+export const shelfArtSvg = (model, { width = 128, height = 74, animate = true } = {}) => {
   const slots = model.items.slice(0, 6);
   const pulse = animate && (model.status === "crit" || model.status === "warn");
 
   const layout = [
-    { x: 14, y: 12, w: 23, h: 20, kind: "jar" },
-    { x: 43, y: 9, w: 24, h: 23, kind: "jug" },
-    { x: 74, y: 12, w: 24, h: 20, kind: "box" },
-    { x: 14, y: 40, w: 25, h: 21, kind: "bag" },
-    { x: 45, y: 40, w: 24, h: 21, kind: "bin" },
-    { x: 76, y: 39, w: 21, h: 22, kind: "cartridge" },
+    { x: 18, y: 15, w: 24, h: 21, kind: "jar" },
+    { x: 48, y: 12, w: 26, h: 24, kind: "jug" },
+    { x: 80, y: 15, w: 26, h: 21, kind: "box" },
+    { x: 18, y: 44, w: 26, h: 22, kind: "bag" },
+    { x: 50, y: 44, w: 25, h: 22, kind: "bin" },
+    { x: 81, y: 43, w: 23, h: 23, kind: "cartridge" },
   ];
 
   const itemsSvg = layout.map((s, i) => drawContainer(s, slots[i], pulse)).join("");
 
   return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-    <!-- Shelving frame resting flush on ground -->
-    <rect x="8" y="4" width="98" height="60" rx="4" fill="var(--au-frame)" stroke="var(--au-stroke)" stroke-width="1.4"/>
-    <rect x="13" y="64" width="6" height="4" rx="1" fill="var(--au-stroke)"/>
-    <rect x="95" y="64" width="6" height="4" rx="1" fill="var(--au-stroke)"/>
-    <line x1="9" y1="33" x2="105" y2="33" stroke="var(--au-stroke)" stroke-width="2.2"/>
-    <line x1="9" y1="62" x2="105" y2="62" stroke="var(--au-stroke)" stroke-width="2"/>
+    <defs>
+      <linearGradient id="au-cab-bg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="var(--au-frame)"/>
+        <stop offset="100%" stop-color="var(--au-wall-b)"/>
+      </linearGradient>
+    </defs>
+    <!-- Cabinet cornice, frame & feet resting on floor -->
+    <rect x="9" y="4" width="106" height="4" rx="1.8" fill="var(--au-lid)" stroke="var(--au-stroke)" stroke-width="1"/>
+    <rect x="12" y="8" width="100" height="61" rx="3" fill="url(#au-cab-bg)" stroke="var(--au-stroke)" stroke-width="1.4"/>
+    <rect x="16" y="69" width="7" height="5" rx="1" fill="var(--au-stroke)"/>
+    <rect x="101" y="69" width="7" height="5" rx="1" fill="var(--au-stroke)"/>
+    <!-- Shelves with bevelled edge -->
+    <rect x="13" y="36" width="98" height="3.2" fill="var(--au-lid)" opacity="0.8"/>
+    <rect x="13" y="66" width="98" height="3.2" fill="var(--au-lid)" opacity="0.8"/>
     ${itemsSvg}
   </svg>`;
 };
