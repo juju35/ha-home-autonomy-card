@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 - 2026-12-17
+
+### Features
+
+- First release: the **Home Autonomy Card** (`custom:home-autonomy-card`) and **Home Autonomy Mini Card** (`custom:home-autonomy-mini-card`)
+- Illustrated 90 px header showing a household supply shelf with proportional stock bars, urgency indicators and day/night theme adaptation
+- Unified consumables & stock tracking: aggregates explicit `resources` and optional auto-discovered Home Assistant autonomy/stock sensors, sorted by estimated stockout date
+- Next purchases checklist & forecast budget: flags items below threshold within the configurable horizon, sums their unit prices and supports one-tap **Add to shopping list** (`todo.add_item` / `shopping_list.add_item`) with confirmation feedback
+- Autonomous history analytics: derives consumption rate and days left from 30-day Home Assistant history when only a level/stock entity is configured
+- Visual editor for both cards, compact mode, 22 languages, zero external runtime dependencies
