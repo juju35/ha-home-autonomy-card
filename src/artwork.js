@@ -197,24 +197,32 @@ const RENDERERS = {
   cartridge: renderCartridge,
 };
 
-const drawItem = (slot, item, pulse) => {
+const drawItem = (slot, item, anim) => {
   const { x, y, w, h, kind } = slot;
   const pct = item?.pct !== null && item?.pct !== undefined ? clamp(item.pct, 8, 100) : item ? 58 : 20;
   const col = item ? fillHue(item.status) : "var(--au-track)";
   const op = item ? "0.92" : "0.28";
   const clipId = `au-c-${kind}-${x}`;
   const shadow = `<ellipse cx="${x + w / 2}" cy="${y + h + 0.6}" rx="${w * 0.44}" ry="1.3" fill="#000000" opacity="0.24"/>`;
+  const isAlert = item?.status === "crit" || item?.status === "warn";
+  const alertPing =
+    isAlert && anim
+      ? `<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.4" fill="none" stroke="${col}" stroke-width="1.2" class="au-ping"/>`
+      : "";
   const critDot =
     item?.status === "crit"
-      ? `<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.2" fill="var(--au-crit)" stroke="var(--au-jar)" stroke-width="1" class="${pulse ? "au-pulse" : ""}"/>`
-      : "";
-  return `${shadow}${RENDERERS[kind](x, y, w, h, pct, col, op, clipId)}${critDot}`;
+      ? `${alertPing}<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="3.2" fill="var(--au-crit)" stroke="var(--au-jar)" stroke-width="1" class="${anim ? "au-pulse" : ""}"/>`
+      : item?.status === "warn"
+        ? `${alertPing}<circle cx="${x + w - 1.5}" cy="${y + 1.5}" r="2.6" fill="var(--au-warn)" stroke="var(--au-jar)" stroke-width="0.9"/>`
+        : "";
+  const levelGlow = anim && item ? `<circle cx="${x + 4.5}" cy="${y + 4.5}" r="1.2" fill="${col}" class="au-level"/>` : "";
+  const glint = anim && (kind === "jar" || kind === "bin") ? `<rect x="${x + 3}" y="${y + 5}" width="1.6" height="${h - 9}" rx="0.8" fill="#ffffff" class="au-glint"/>` : "";
+  return `${shadow}${RENDERERS[kind](x, y, w, h, pct, col, op, clipId)}${glint}${critDot || levelGlow}`;
 };
 
 export const shelfArtSvg = (model, { width = 128, height = 74, animate = true } = {}) => {
   const slots = model.items.slice(0, 6);
-  const pulse = animate && (model.status === "crit" || model.status === "warn");
-  const itemsSvg = ITEM_LAYOUT.map((s, i) => drawItem(s, slots[i], pulse)).join("");
+  const itemsSvg = ITEM_LAYOUT.map((s, i) => drawItem(s, slots[i], animate)).join("");
   const grooves = [24, 38, 52, 66, 80, 94]
     .map((gx) => `<line x1="${gx}" y1="9" x2="${gx}" y2="66" stroke="#000000" stroke-width="0.6" opacity="0.06"/>`)
     .join("");

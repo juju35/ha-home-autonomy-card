@@ -93,7 +93,14 @@ export const STYLE = `
     border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); white-space: nowrap;
   }
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
-  .crit .pill .dot, .au-pulse { animation: au-blink 1.4s ease-in-out infinite; }
+  .crit .pill .dot, .au-pulse { animation: au-blink 2s ease-in-out infinite; }
+  .au-ping { transform-box: fill-box; transform-origin: center; animation: au-ping 2s ease-out infinite; }
+  .au-level { animation: au-glow 2s ease-in-out infinite; }
+  .au-glint { animation: au-glint 2s ease-in-out infinite; }
+  @keyframes au-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes au-ping { 0% { opacity: .75; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(2.15); } }
+  @keyframes au-glow { 0%, 100% { opacity: .45; } 50% { opacity: .92; } }
+  @keyframes au-glint { 0%, 100% { opacity: .22; } 50% { opacity: .62; } }
   .trow { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
   .trow > .name { flex: 0 1 auto; min-width: 0; }
   .trow > .pill { margin-top: -2px; }
@@ -115,8 +122,6 @@ export const STYLE = `
   }
   .rbtn .icon { width: 17px; height: 17px; }
   .rbtn:hover { color: var(--primary-text-color); }
-
-  @keyframes au-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
   .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
