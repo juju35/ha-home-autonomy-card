@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- Replace the README header icon with the official tinted MDI badge (`mdi:home-clock`) matching the card family.
+- Document all animated supply shelf states under **Screenshots -> Animations** in `README.md`.
+
 ## 1.0.0 - 2026-12-17
 
 ### Features
