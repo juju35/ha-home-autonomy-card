@@ -1,6 +1,6 @@
 {
   "name": "ha-home-autonomy-card",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Illustrated Lovelace cards for Home Assistant household autonomy: aggregate consumables and stock sensors, sort by depletion date, track restock budget and add items to your shopping list.",
   "private": true,
   "type": "module",

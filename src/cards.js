@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Cards: HomeAutonomyCard and HomeAutonomyMiniCard
 // ---------------------------------------------------------------------------
-import { ringGaugeSvg, shelfArtSvg } from "./artwork.js";
+import { larderWallSvg, ringGaugeSvg, shelfArtSvg } from "./artwork.js";
 import {
   computeAutonomyModel,
   DAY_MS,
@@ -314,6 +314,7 @@ export class HomeAutonomyBase extends HTMLElement {
 
     return `
       <div class="hdr${night}${closeBtn ? " has-btn" : ""}">
+        ${larderWallSvg(model, { animate })}
         <div class="scene${model.moreInfoEntity ? " clickable" : ""}"${entityAttr}>${shelfArtSvg(model, { animate })}</div>
         <div class="ground"></div>
         <div class="head">

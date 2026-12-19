@@ -12,6 +12,10 @@ export const STYLE = `
     --au-tile: var(--secondary-background-color, rgba(127,127,127,.08));
     --au-track: color-mix(in srgb, var(--primary-text-color) 12%, transparent);
     --au-wall: #eef5f9;
+    --au-paper: #fffdf6;
+    --au-ink: #64748b;
+    --au-basket: #c99a63;
+    --au-basket-b: #93693e;
     --au-wall-b: #ddeaf2;
     --au-floor: #9fb8c9;
     --au-frame: #f7fafc;
@@ -49,7 +53,16 @@ export const STYLE = `
     --au-lid: #475569;
     --au-stroke: #64748b;
     --au-halo: rgba(0,0,0,.65);
+    --au-paper: #2d3946;
+    --au-ink: #94a3b8;
+    --au-basket: #6b4f33;
+    --au-basket-b: #4a3622;
   }
+  .hdr .bg { position: absolute; left: 0; top: 0; width: 100%; height: 82px; }
+  .au-note { transform-box: fill-box; transform-origin: 50% 0; animation: au-flutter 2s ease-in-out infinite; }
+  .au-hand { animation: au-tick 4s steps(8) infinite; }
+  @keyframes au-flutter { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes au-tick { to { transform: rotate(360deg); } }
   .hdr .ground {
     position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
     background: repeating-linear-gradient(90deg, var(--au-floor) 0 22px, color-mix(in srgb, var(--au-stroke) 22%, var(--au-floor)) 22px 23px);
@@ -95,7 +108,7 @@ export const STYLE = `
   .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
   .crit .pill .dot, .au-pulse { animation: au-blink 2s ease-in-out infinite; }
   .au-ping { transform-box: fill-box; transform-origin: center; animation: au-ping 2s ease-out infinite; }
-  .au-ping.d2 { animation-delay: 1s; }
+  .au-ping.d2 { animation-delay: -1s; }
   .au-nudge { transform-box: fill-box; transform-origin: bottom center; animation: au-nudge 2s ease-in-out infinite; }
   .au-wave { animation: au-wave 2s ease-in-out infinite; }
   .au-airflow { animation: au-flow 2s linear infinite; }

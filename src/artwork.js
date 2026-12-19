@@ -308,3 +308,34 @@ export const ringGaugeSvg = (pct) => {
     <circle cx="20" cy="20" r="${r}" class="ring-val" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"/>
   </svg>`;
 };
+
+// Full-width larder wall behind the title: a pinned shopping list that grows and turns red with
+// the restock urgency, a wall clock and a market basket waiting by the shelf.
+export const larderWallSvg = (model, { animate = true } = {}) => {
+  const tone = model.status === "crit" ? "var(--au-crit)" : model.status === "warn" ? "var(--au-warn)" : "var(--au-ok)";
+  const lines = model.status === "crit" ? 4 : model.status === "warn" ? 3 : 2;
+  const rows = Array.from({ length: lines }, (_, i) => `<path d="M403 ${60 + i * 4}h${i % 2 ? 9 : 12}" stroke="var(--au-ink)" stroke-width="1.1" stroke-linecap="round"/>`).join("");
+  const tick =
+    model.status === "ok"
+      ? `<path d="M410 70l2 2 4-4.5" fill="none" stroke="${tone}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<circle cx="414" cy="${59 + (lines - 1) * 4}" r="2.4" fill="none" stroke="${tone}" stroke-width="1"/>`;
+  return `<svg class="bg" viewBox="0 0 600 82" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g class="${animate && model.status === "crit" ? "au-note" : ""}">
+      <path d="M399 54h22l-1 24h-20Z" fill="var(--au-paper)" stroke="var(--au-lid)" stroke-width=".5"/>
+      <path d="M399 54h22v3h-22Z" fill="${tone}" opacity=".85"/>
+      ${rows}${tick}
+      <circle cx="410" cy="54" r="1.8" fill="${tone}"/>
+    </g>
+    <g transform="translate(352 66)" opacity=".85">
+      <circle r="9" fill="var(--au-paper)" stroke="var(--au-lid)" stroke-width="1.4"/>
+      <path d="M0 -5.5v5.5" stroke="var(--au-ink)" stroke-width="1.2" stroke-linecap="round"/>
+      <path class="${animate ? "au-hand" : ""}" d="M0 0l4 2.5" stroke="var(--au-ink)" stroke-width="1" stroke-linecap="round"/>
+      <circle r="1" fill="var(--au-ink)"/>
+    </g>
+    <path d="M436 70q4 -14 12 0" fill="none" stroke="var(--au-basket-b)" stroke-width="1.6"/>
+    <path d="M444 69l4 -12" stroke="#e0b060" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="440" cy="69" r="2.8" fill="#e56b5d"/><circle cx="452" cy="69.4" r="2.6" fill="#8cc06a"/>
+    <path d="M432 70h24l-3 12h-18Z" fill="var(--au-basket)" stroke="var(--au-basket-b)" stroke-width=".8"/>
+    <path d="M434.5 74h19M436 78h16" stroke="var(--au-basket-b)" stroke-width=".7" opacity=".8"/>
+  </svg>`;
+};
