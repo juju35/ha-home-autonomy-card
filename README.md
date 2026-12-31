@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-home-autonomy-card/main/images/icon.svg" alt="Home Autonomy Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-home-autonomy-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Illustrated Lovelace cards for Home Assistant **household autonomy**: aggregate your existing stock and autonomy sensors (pellets, softener salt, rainwater, filters, ink, coffee beans, batteries…), sort resources by estimated stockout date, see your upcoming purchases with forecast budget, and add due items to your Home Assistant shopping list in one tap.
 
 The cards work both with explicit autonomy sensors **and autonomously** from Home Assistant history — point them at a level or stock `input_number` / `sensor` (or leave `resources` empty to auto-discover matching entities), and they estimate daily consumption and days remaining automatically.
