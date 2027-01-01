@@ -35,7 +35,7 @@ export default {
   ed_icon: "Ikona po meri",
   ed_auto_discover: "Zaznaj senzorje zalog",
   ed_show_shopping: "Prikaži nakupe in proračun",
-  ed_animations: "Animacije opozoril",
+  ed_animations: "Animacije",
   ed_compact: "Kompakten način",
   ed_zoom: "Gumb za povečavo",
   ed_illustration_theme: "Tema ilustracije",

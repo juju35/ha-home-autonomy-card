@@ -35,7 +35,7 @@ export default {
   ed_icon: "Pielāgota ikona",
   ed_auto_discover: "Atrast krājumu sensorus",
   ed_show_shopping: "Rādīt pirkumus un budžetu",
-  ed_animations: "Brīdinājuma animācijas",
+  ed_animations: "Animācijas",
   ed_compact: "Kompaktais režīms",
   ed_zoom: "Palielināšanas poga",
   ed_illustration_theme: "Ilustrācijas tēma",

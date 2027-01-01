@@ -35,7 +35,7 @@ export default {
   ed_icon: "Прилагођена икона",
   ed_auto_discover: "Ауто-откривање сензора",
   ed_show_shopping: "Прикажи куповине и буџет",
-  ed_animations: "Анимације упозорења",
+  ed_animations: "Анимације",
   ed_compact: "Компактан приказ",
   ed_zoom: "Дугме за увећање",
   ed_illustration_theme: "Тема илустрације",

@@ -35,7 +35,7 @@ export default {
   ed_icon: "Brugerdefineret ikon",
   ed_auto_discover: "Find lagersensorer",
   ed_show_shopping: "Vis indkøb og budget",
-  ed_animations: "Advarselsanimationer",
+  ed_animations: "Animationer",
   ed_compact: "Kompakt tilstand",
   ed_zoom: "Udvid-knap",
   ed_illustration_theme: "Illustrationstema",

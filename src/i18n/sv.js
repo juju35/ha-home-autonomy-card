@@ -35,7 +35,7 @@ export default {
   ed_icon: "Anpassad ikon",
   ed_auto_discover: "Upptäck lagersensorer",
   ed_show_shopping: "Visa inköp & budget",
-  ed_animations: "Varningsanimationer",
+  ed_animations: "Animationer",
   ed_compact: "Kompakt läge",
   ed_zoom: "Förstoringsknapp",
   ed_illustration_theme: "Illustrationstema",

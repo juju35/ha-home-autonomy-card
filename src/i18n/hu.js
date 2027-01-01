@@ -35,7 +35,7 @@ export default {
   ed_icon: "Egyéni ikon",
   ed_auto_discover: "Készletérzékelők keresése",
   ed_show_shopping: "Beszerzések és költség",
-  ed_animations: "Figyelmeztető animációk",
+  ed_animations: "Animációk",
   ed_compact: "Kompakt mód",
   ed_zoom: "Nagyítás gomb",
   ed_illustration_theme: "Illusztráció témája",

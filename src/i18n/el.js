@@ -35,7 +35,7 @@ export default {
   ed_icon: "Προσαρμοσμένο εικονίδιο",
   ed_auto_discover: "Εύρεση αισθητήρων αποθέματος",
   ed_show_shopping: "Εμφάνιση αγορών & κόστους",
-  ed_animations: "Κινούμενες ειδοποιήσεις",
+  ed_animations: "Κινούμενα σχέδια",
   ed_compact: "Συμπτυγμένη προβολή",
   ed_zoom: "Κουμπί μεγέθυνσης",
   ed_illustration_theme: "Θέμα εικόνας",

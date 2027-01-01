@@ -35,7 +35,7 @@ export default {
   ed_icon: "Icona personalizzata",
   ed_auto_discover: "Rileva sensori di scorta",
   ed_show_shopping: "Mostra acquisti e budget",
-  ed_animations: "Animazioni avviso",
+  ed_animations: "Animazioni",
   ed_compact: "Modalità compatta",
   ed_zoom: "Pulsante espandi",
   ed_illustration_theme: "Tema illustrazione",
