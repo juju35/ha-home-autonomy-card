@@ -35,7 +35,7 @@ export default {
   ed_icon: "Eigenes Symbol",
   ed_auto_discover: "Vorratssensoren erkennen",
   ed_show_shopping: "Einkäufe & Budget zeigen",
-  ed_animations: "Warnanimationen",
+  ed_animations: "Animationen",
   ed_compact: "Kompaktmodus",
   ed_zoom: "Vergrößerungs-Button",
   ed_illustration_theme: "Illustrationsthema",

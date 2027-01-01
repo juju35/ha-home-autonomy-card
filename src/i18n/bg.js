@@ -35,7 +35,7 @@ export default {
   ed_icon: "Собствена икона",
   ed_auto_discover: "Откривай сензори за запас",
   ed_show_shopping: "Показвай покупки и бюджет",
-  ed_animations: "Анимации при тревога",
+  ed_animations: "Анимации",
   ed_compact: "Компактен режим",
   ed_zoom: "Бутон за уголемяване",
   ed_illustration_theme: "Тема на илюстрацията",

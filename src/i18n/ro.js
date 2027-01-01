@@ -35,7 +35,7 @@ export default {
   ed_icon: "Pictogramă proprie",
   ed_auto_discover: "Detectează senzori stoc",
   ed_show_shopping: "Arată cumpărături și buget",
-  ed_animations: "Animații alertă",
+  ed_animations: "Animații",
   ed_compact: "Mod compact",
   ed_zoom: "Buton extindere",
   ed_illustration_theme: "Temă ilustrație",

@@ -35,7 +35,7 @@ export default {
   ed_icon: "Vlastní ikona",
   ed_auto_discover: "Najít senzory zásob",
   ed_show_shopping: "Zobrazit nákupy a rozpočet",
-  ed_animations: "Animace upozornění",
+  ed_animations: "Animace",
   ed_compact: "Kompaktní režim",
   ed_zoom: "Tlačítko zvětšení",
   ed_illustration_theme: "Motiv ilustrace",

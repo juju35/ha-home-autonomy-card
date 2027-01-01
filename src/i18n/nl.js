@@ -35,7 +35,7 @@ export default {
   ed_icon: "Aangepast pictogram",
   ed_auto_discover: "Voorraadsensoren detecteren",
   ed_show_shopping: "Aankopen en budget tonen",
-  ed_animations: "Waarschuwingsanimaties",
+  ed_animations: "Animaties",
   ed_compact: "Compacte modus",
   ed_zoom: "Vergrootknop",
   ed_illustration_theme: "Illustratiethema",

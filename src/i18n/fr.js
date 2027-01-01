@@ -35,7 +35,7 @@ export default {
   ed_icon: "Icône personnalisée",
   ed_auto_discover: "Détecter les capteurs de stock",
   ed_show_shopping: "Afficher achats & budget",
-  ed_animations: "Animations d'alerte",
+  ed_animations: "Animations",
   ed_compact: "Mode compact",
   ed_zoom: "Bouton d'agrandissement",
   ed_illustration_theme: "Thème de l'illustration",
