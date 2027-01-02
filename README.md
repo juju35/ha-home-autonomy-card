@@ -134,7 +134,7 @@ resources:
 | `warning_days` | `21` | Both: warning threshold in days |
 | `critical_days` | `7` | Both: critical threshold in days |
 | `show_shopping` | `true` | Full card: show the **Next purchases** checklist and **Add to shopping list** button |
-| `icon` | Chart box | Both: custom MDI icon (e.g. `mdi:package-variant`) |
+| `icon` | Home clock | Both: custom MDI icon (e.g. `mdi:package-variant`) |
 | `animations` | `true` | Both: pulse critical shelf indicators and status dot. `false` stops everything that moves in this card, its transitions too |
 | `compact` | `false` | Full card: cap displayed resources to 4 and hide the shopping checklist |
 | `illustration_theme` | `auto` | Both: `auto` (follow Home Assistant's theme), `day` or `night` |
