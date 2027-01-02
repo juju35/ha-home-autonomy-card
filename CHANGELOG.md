@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - 2027-01-02
+
+### Fixes
+- The icon of the header is now the one of the project: a house and its clock, instead of a chart.
+
 ## 1.1.1 - 2027-01-01
 
 ### Fixes
